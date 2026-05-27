@@ -1,0 +1,57 @@
+# Compiled class file
+*.class
+
+# Log files
+*.log
+
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Gradle
+build/
+.gradle/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# VS Code
+.vscode/
+
+# STS (Spring Tool Suite)
+.springBeans
+.sts4-cache/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# Mac
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Application properties secrets
+application-local.properties
+application-dev.properties
+.env
+
+# JAR files
+*.jar
+*.war
+
+# Node modules (if frontend included)
+node_modules/
+
+# Generated files
+out/
+
+# Coverage reports
+coverage/
