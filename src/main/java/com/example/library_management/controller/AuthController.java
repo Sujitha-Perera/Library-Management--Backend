@@ -14,7 +14,7 @@ public class AuthController {
     private final AuthService service;
 
     @PostMapping("/signup")
-    public String signup(@Valid @RequestBody SignupRequest req) {
+    public AuthResponse signup(@Valid @RequestBody SignupRequest req) {
         return service.signup(req);
     }
 

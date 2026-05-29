@@ -20,7 +20,8 @@ public class AuthService {
     private final JwtService jwtService;
     private final AuthenticationManager authManager;
 
-    public String signup(SignupRequest req) {
+    // SIGNUP FIXED
+    public AuthResponse signup(SignupRequest req) {
 
         if (repo.existsByEmail(req.getEmail())) {
             throw new RuntimeException("Email already exists");
@@ -29,31 +30,55 @@ public class AuthService {
         User user = User.builder()
                 .email(req.getEmail())
                 .password(encoder.encode(req.getPassword()))
-                .role(Role.valueOf(req.getRole()))
+                .role(Role.valueOf(req.getRole().toUpperCase()))
                 .isBlacklisted(false)
                 .createdAt(LocalDateTime.now())
                 .build();
 
-        repo.save(user);
+        User savedUser = repo.save(user);
 
-        return "User registered successfully";
+        UserResponse userResponse = mapToUserResponse(savedUser);
+
+        return AuthResponse.builder()
+                .message("User registered successfully")
+                .user(userResponse)
+                .build();
     }
 
+    // LOGIN FIXED
     public AuthResponse login(LoginRequest req) {
 
         authManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                        req.getEmail(), req.getPassword()
+                        req.getEmail(),
+                        req.getPassword()
                 )
         );
 
-        User user = repo.findByEmail(req.getEmail()).orElseThrow();
+        User user = repo.findByEmail(req.getEmail())
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
         String token = jwtService.generateToken(
                 user.getEmail(),
                 user.getRole().name()
         );
 
-        return new AuthResponse(token);
+        return AuthResponse.builder()
+                .message("Login successful")
+                .token(token)
+                .user(mapToUserResponse(user))
+                .build();
+    }
+
+    // helper method
+    private UserResponse mapToUserResponse(User user) {
+
+        return UserResponse.builder()
+                .id(user.getId())
+                .email(user.getEmail())
+                .role(user.getRole())
+                .isBlacklisted(user.isBlacklisted())
+                .createdAt(user.getCreatedAt())
+                .build();
     }
 }
