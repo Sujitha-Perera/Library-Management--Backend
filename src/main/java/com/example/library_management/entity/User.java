@@ -2,6 +2,7 @@ package com.example.library_management.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -26,7 +27,14 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    private boolean isBlacklisted;
+    @Column(name = "is_blacklisted")
+    @Builder.Default
+    private boolean isBlacklisted = false;
 
+    @Column(name = "active")
+    @Builder.Default
+    private boolean active = true;
+
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
 }
