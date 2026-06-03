@@ -10,6 +10,8 @@ public class BookResponse {
     private String title;
     private String author;
     private String isbn;
+    private String genre;        
+    private String language;   
     private String coverImageUrl;
     private String status;
     private String categoryName;

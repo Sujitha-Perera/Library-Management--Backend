@@ -5,6 +5,8 @@ import com.example.library_management.dto.CategoryResponse;
 import com.example.library_management.entity.Category;
 import com.example.library_management.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,17 +22,24 @@ public class CategoryController {
     private final CategoryRepository repo;
 
     @PostMapping
-    public CategoryResponse create(@RequestBody CategoryRequest request) {
+    public ResponseEntity<?> create(@RequestBody CategoryRequest request) {
+
+        // Check if category already exists
+        if (repo.existsByName(request.getName())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("Category already exists");
+        }
 
         Category category = new Category();
         category.setName(request.getName());
 
         Category saved = repo.save(category);
 
-        return CategoryResponse.builder()
-                .id(saved.getId())
-                .name(saved.getName())
-                .build();
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(CategoryResponse.builder()
+                        .id(saved.getId())
+                        .name(saved.getName())
+                        .build());
     }
 
     @GetMapping

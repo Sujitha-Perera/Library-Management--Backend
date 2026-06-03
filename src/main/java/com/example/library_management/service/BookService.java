@@ -26,10 +26,11 @@ public class BookService {
                 .orElseThrow(() -> new RuntimeException("Category not found"));
 
         Book book = new Book();
-
         book.setTitle(request.getTitle());
         book.setAuthor(request.getAuthor());
         book.setIsbn(request.getIsbn());
+        book.setGenre(request.getGenre());
+        book.setLanguage(request.getLanguage());
         book.setCoverImageUrl(request.getCoverImageUrl());
         book.setCategory(category);
         book.setStatus(BookStatus.AVAILABLE);
@@ -48,6 +49,8 @@ public class BookService {
         book.setTitle(request.getTitle());
         book.setAuthor(request.getAuthor());
         book.setIsbn(request.getIsbn());
+        book.setGenre(request.getGenre());
+        book.setLanguage(request.getLanguage());
         book.setCoverImageUrl(request.getCoverImageUrl());
         book.setCategory(category);
 
@@ -87,9 +90,41 @@ public class BookService {
                 .title(book.getTitle())
                 .author(book.getAuthor())
                 .isbn(book.getIsbn())
+                .genre(book.getGenre())
+                .language(book.getLanguage())
                 .coverImageUrl(book.getCoverImageUrl())
                 .status(book.getStatus().name())
                 .categoryName(book.getCategory().getName())
                 .build();
+    }
+        // USER SEARCH & FILTER
+    public List<BookResponse> searchBooks(
+            String category,
+            String author,
+            String genre,
+            String language,
+            String search
+    ) {
+
+        return bookRepo.findAll()
+                .stream()
+                .filter(book ->
+                        category == null || category.isBlank() ||
+                        book.getCategory().getName().equalsIgnoreCase(category))
+                .filter(book ->
+                        author == null || author.isBlank() ||
+                        book.getAuthor().equalsIgnoreCase(author))
+                .filter(book ->
+                        genre == null || genre.isBlank() ||
+                        book.getGenre().equalsIgnoreCase(genre))
+                .filter(book ->
+                        language == null || language.isBlank() ||
+                        book.getLanguage().equalsIgnoreCase(language))
+                .filter(book ->
+                        search == null || search.isBlank() ||
+                        book.getTitle().toLowerCase()
+                                .contains(search.toLowerCase()))
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
     }
 }

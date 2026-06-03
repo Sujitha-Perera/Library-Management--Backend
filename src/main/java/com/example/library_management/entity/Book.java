@@ -19,6 +19,9 @@ public class Book {
     private String author;
     private String isbn;
 
+    private String genre;       
+    private String language;    
+
     @Column(name = "image_url")
     private String coverImageUrl;
 
